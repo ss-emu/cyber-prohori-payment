@@ -1,0 +1,13 @@
+services:
+  - type: web
+    name: cyber-prohori-payment
+    runtime: node
+    plan: free
+    buildCommand: npm install
+    startCommand: npm start
+    healthCheckPath: /api/health
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: DATABASE_FILE
+        value: ./data/cyber-prohori.sqlite
